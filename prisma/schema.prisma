@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://postgres:1234@localhost:5432/nodejs"
+}
+
+model Facultate {
+  id       String     @id @default(uuid())
+  denumire String     @unique
+  domeniu  String
+  oras     String
+  email    String     @db.Text
+  Studenti Studenti[]
+}
+
+model Studenti {
+  id            String    @id @default(uuid())
+  numarMatricol String
+  nume          String
+  anStudiu      Int
+  idFacultate   String
+  facultate     Facultate @relation(fields: [idFacultate], references: [id], onDelete: Cascade)
+  idOrar        String
+  orar          Orar      @relation(fields: [idOrar], references: [id], onDelete: Cascade)
+
+  @@index([idFacultate])
+  @@index([idOrar])
+}
+
+model Orar {
+  id       String     @id @default(uuid())
+  sala     String
+  ora      String
+  profesor String
+  Studenti Studenti[]
+}
